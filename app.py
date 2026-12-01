@@ -514,24 +514,26 @@ def hf_bildanalyse(bild_bytes: bytes) -> dict:
 
         )
 
-        # HTTP Status kontrollieren
+       # HTTP Status kontrollieren
 
-        if response.status_code != 200:
+if response.status_code != 200:
 
-            result["error"] = (
+    st.error(f"Hugging Face HTTP-Fehler: {response.status_code}")
 
-                f"HTTP {response.status_code}: "
-                + response.text[:400]
+    st.code(response.text[:1000])
 
-            )
+    result["error"] = (
+        f"HTTP {response.status_code}: "
+        + response.text[:400]
+    )
 
-            logger.error(
-                "Hugging Face Fehler: %s",
-                result["error"]
-            )
+    logger.error(
+        "Hugging Face Fehler: %s",
+        result["error"]
+    )
 
-            return result
-
+    return result
+    
         # JSON auslesen
 
         data = response.json()
