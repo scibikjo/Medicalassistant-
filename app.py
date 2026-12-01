@@ -516,7 +516,7 @@ def hf_bildanalyse(bild_bytes: bytes) -> dict:
         )
 
        # HTTP Status kontrollieren
-    if response.status_code != 200:
+       if response.status_code != 200:
 
     st.error(f"Hugging Face HTTP-Fehler: {response.status_code}")
 
