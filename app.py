@@ -419,6 +419,7 @@ def hf_bildanalyse(bild_bytes: bytes) -> dict:
         return result
 
     try:
+        
 
         # Bild in Base64 umwandeln
 
